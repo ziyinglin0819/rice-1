@@ -1,0 +1,409 @@
+/* 基本設定 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* 讓邊框和內邊距不影響元素的總寬高，排邊更精準 */
+}
+
+body {
+    /* 確保 body 也是完全貼齊邊緣 */
+    margin: 0;
+    padding: 0;
+}
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* 切實置中 */
+    padding: 20px 10%;
+    background-color: #C73939; 
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1); 
+}
+
+/* Logo 外層容器 */
+.logo a {
+    display: flex;
+    align-items: center;
+}
+
+/* Logo 連結樣式：確保它是純白、沒底線 */
+.logo img {
+    height: auto;      /* 讓高度隨寬度等比例縮放 */
+    max-height: 40px;  /* 限制最大高度 */
+    display: block;    
+    transition: opacity 0.2s;
+}
+
+.logo img:first-child {
+    transform: translateY(-2px); /* 透過位移把圖標視覺重心往上提 2 像素 */
+    margin-right: 12px;          /* 幫圖標和標準字之間加上舒服的間距 */
+}
+
+.logo img:last-child {
+    width: auto;                 /* 避免標準字被強制拉伸到 100% 寬 */
+}
+
+/* 滑鼠移到 Logo 上時稍微變透明，提示可以點擊 */
+.logo a:hover {
+    opacity: 0.85;
+}
+
+/* 中間導覽選單外層清單 */
+.nav-links {
+    display: flex;
+    list-style: none;/* 移除點點符號 */
+  align-items:center;justify-content:center;
+  margin:0px;
+  padding:0px;
+}
+
+/* 讓選單裡的項目保持間距 */
+.nav-links li {
+    margin: 0 20px;
+}
+
+/* 選單文字樣式：白色、加粗、預設稍微帶一點透明 */
+.nav-links a {
+    display: block;
+    padding: 10px 0;    /* ✨ 關鍵：給文字上下加上對稱的空間，讓 Flex 更精準地抓到中線 */
+    line-height: 1;
+    text-decoration: none;
+    color: #ffffff;         
+    font-weight: 600;
+    transition: opacity 0.2s, text-decoration 0.2s;
+}
+
+/* 💡 關鍵修正：當滑鼠移上去（Hover）時，亮度全開並顯示底線 */
+.nav-links a:hover {
+    opacity: 0.85;             
+    text-decoration: underline; /* 滑鼠移上去顯現底線 */
+}
+
+
+.recipe-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.recipe-hero {
+    display: flex;
+    gap: 30px;
+}
+
+.main-content { flex: 2; }
+.sidebar { flex: 1; background: #fff; padding: 20px; border-radius: 10px; height: fit-content; }
+
+.main-image-box {
+    width: 100%;
+    height: 400px;
+    background: #eee;
+    border-radius: 30px;
+    display: flex; /* 補上 display 讓垂直置中生效 */
+    justify-content: center;
+    align-items: center;
+    margin: 20px 0;
+    overflow: hidden;
+}
+
+.main-image-box img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+}
+
+.recommend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.s-img { width: 60px; height: 60px; background: #eee; border-radius: 5px;
+    background: #eee;
+    border-radius: 8px;
+    display: flex; /* 補上 display 讓垂直置中生效 */
+    justify-content: center;
+    align-items: center;
+    margin: 20px 0;
+    overflow: hidden;}
+
+.s-img img{ height: 100%;
+    width: 100%;
+    object-fit: cover;
+}
+
+.recommend-item:hover {
+    opacity: 0.7;cursor:pointer;
+}
+
+a{text-decoration:none;
+color:inherit;}
+
+
+/* 食材樣式 */
+.ing-list { list-style: none; padding: 20px 0; }
+.ing-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.highlight-ing {
+    color: #a04020;
+    font-weight: bold;
+    background: #fff5f0;
+    padding: 10px !important;
+}
+
+.ing-note { font-size: 14px; color: #888; margin-top: 10px; }
+
+/* 食譜與食材並排排版 */
+.recipe-content-flex {
+    display: flex;
+    gap: 40px;
+    margin-top: 40px;
+    align-items: flex-start;
+}
+
+/* 步驟區：純文字排版 */
+.steps-text-only {
+    flex: 1.5;
+}
+
+.step-pure-text {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    line-height: 1.6;
+    font-size: 1.1rem;
+}
+
+.step-num {
+    color: #a04020;
+    font-weight: bold;
+    min-width: 25px;
+}
+
+/* 食材區：側邊小卡排版 */
+.ingredients-side {
+    flex: 1;
+}
+
+.ing-card {
+    background: #fff;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #eee;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+
+.ing-list-compact {
+    list-style: none;
+    padding: 0;
+    margin: 15px 0;
+}
+
+.ing-list-compact li {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px dotted #ccc;
+    font-size: 1rem;
+}
+
+.ing-list-compact li:first-child {
+    color: #a04020;
+    font-weight: bold;
+}
+
+.ing-hint {
+    font-size: 13px;
+    color: #888;
+    margin-top: 10px;
+}
+
+/* 響應式：手機版改回上下排列 */
+@media (max-width: 768px) {
+    .recipe-content-flex {
+        flex-direction: column;
+    }
+}
+
+/* 右下角固定按鈕 */
+.fixed-action-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #a04020;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 50px;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(160, 64, 32, 0.4);
+    font-weight: bold;
+    z-index: 1000;
+}
+
+.fixed-action-btn:hover { background: #8a361a; }
+
+/* 作者區 */
+.author-info {
+    margin-top: 50px;
+    padding: 30px;
+    background: #fff;
+    border-radius: 15px;
+}
+.author-header { display: flex; align-items: center; gap: 20px; }
+.author-avatar {
+  width: 75px;        /* 1. 把圓形外框放大（原本是 60px） */
+  height: 75px;       /* 寬高要維持一致才會是正圓 */
+  border-radius: 50%;
+  
+  object-fit: cover;  /* 2. 讓圖片填滿整個圓形 */
+  transform: scale(1.2); /* 3. 強制將圖片內容再放大 1.2 倍，你可以自己微調數字 */
+}
+
+
+.btn-follow { margin-left: auto; padding: 8px 20px; border: 1px solid #a04020; background: none; color: #a04020; border-radius: 5px; cursor: pointer; }
+
+.footer-bottom-bar {
+    width: 100%;
+    background-color: #a04020; /* 滿版品牌色 */
+    color: #fff;
+    padding: 20px 0;
+    font-size: 13px;
+}
+
+.footer-bottom-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.footer-bottom-container .copyright {
+    color: #f5f5f5;
+    opacity: 0.9;
+}
+
+.btn-follow:hover{
+  background-color:#a04020;color:#ffffff;transition:all 0.3s ease;
+}
+
+/* 最底部法律與特別連結 */
+.legal-links {
+    display: flex;
+    gap: 10px;
+    color: rgba(255, 255, 255, 0.5); /* 分隔線用淡淡的半透明白 */
+    flex-wrap: wrap; /* 讓法律聲明在極小螢幕上也能自動排版 */
+}
+
+.legal-links a {
+    color: #fff;
+    text-decoration: none;
+    transition: opacity 0.2s;
+    white-space: nowrap; /* 讓底部小字也維持單行不雜亂 */
+}
+
+.legal-links a:hover {
+    text-decoration: underline;
+    opacity: 0.9;
+}
+
+.divider{
+  margin-top:20px;
+  margin-bottom:20px;
+}
+/* 頁尾 RWD 響應式調整 */
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .footer-links-grid {
+        gap: 20px;
+        flex-direction: column;
+        width: 100%;
+    }
+    .footer-bottom-container {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+
+@media (max-width: 768px) {
+    /* 1. 修正選單偏右問題，並保持 Logo 與文字垂直置中 */
+    .navbar {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 24px 20px !important; /* 歸零百分比，改用固定小邊距，防止推歪 */
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    /* 2. Logo 專屬調整：置中且不貼頂，維持舒適比例 */
+    .logo {
+        margin-bottom: 20px !important; /* 幫 Logo 和下方選單拉開舒適的距離 */
+        display: flex !important;
+        justify-content: center !important;
+        width: 100% !important;
+    }
+    
+    .logo a {
+        justify-content: center !important; /* 確保圖片在超連結內水平居中 */
+    }
+
+    /* 3. 選單區塊滿版置中 */
+    .nav-links {
+        display: flex !important;
+        flex-direction: column !important; /* 改為直列排列 */
+        align-items: center !important;
+        justify-content: center !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    /* 4. 清除網頁版殘留的左右 margin */
+    .nav-links li {
+        margin: 8px 0 !important; /* 清除左右 margin，改用上下 margin 撐開間距 */
+        width: 100% !important;
+        text-align: center !important;
+    }
+
+    .nav-links a {
+        display: block !important;
+        width: 100% !important;
+        text-align: center !important;
+        padding: 6px 0 !important;
+    }
+
+    /* 5. 泡菜內容區手機版優化 */
+    .brand-title { 
+        font-size: 2.2rem !important; 
+    }
+    
+    .features-section { 
+        gap: 16px !important; 
+        padding: 20px 16px !important;
+    }
+    
+    .feature-item { 
+        min-width: 120px !important; 
+    }
+    
+    .product-grid {
+        gap: 24px !important; /* 手機版卡片間距縮小，更緊湊好看 */
+    }
+}
